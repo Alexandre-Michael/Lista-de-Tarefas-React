@@ -1,46 +1,28 @@
-import AddTask from "./components/AddTask";
-/*import Header from "./components/Header/Header";*/
-import SearchTasks from "./components/SearchTasks";
-import Tasks from "./components/Tasks";
-import Title from "./components/Title";
-import type { Task } from "./types/Task"
-import { useState } from "react";
+import { Routes, Route } from "react-router-dom";
+import type { Task } from "./types/Task";
+
+import Home from "./pages/Home";
+import TaskDetails from "./pages/TaskDetails";
+import { useLocalStorage } from "./hooks/useLocalStorage";
 
 export default function App() {
-  const [tasks, setTasks] = useState<Task[]>([
+  const [tasks, setTasks] = useLocalStorage<Task[]>("tasks", [
     {
       id: 1,
-      title: "Estudar React",
-      description: "Ler a documentação oficial e fazer exercícios práticos.",
-      status: false,
-    },
-    {
-      id: 2,
-      title: "Fazer compras",
-      description: "Comprar mantimentos para a semana.",
-      status: true,
-    },
-    {
-      id: 3,
-      title: "Exercitar-se",
-      description: "Fazer uma caminhada de 30 minutos no parque.",
+      title: "Hicaro testar o site (clique no nome da tarefa)",
+      description: `Atividade Aula 02 – Neste site foram utilizados os conceitos de estado (state) e props. 
+      Atividade Aula 04 – No menu inicial há um botão de troca de tema desenvolvido com a biblioteca Redux Toolkit 
+      Atividade Aula 05 – A barra de pesquisa está funcional, utilizando o conceito de rotas dinâmicas, e as tarefas são filtradas de acordo com os parâmetros da URL 
+      Atividade Aula 06 – A criação de tarefas foi feita por meio de um formulário, utilizando a biblioteca React Hook Form 
+      Atividade Aula 07 – Foi implementado um Hook Customizado para salvar as tarefas no localStorage.`,
       status: false,
     },
   ]);
-  
+
   return (
-    <>
-      {/*<Header/>*/}
-      <main className="flex w-full min-h-screen">
-        <section className="flex flex-col items-center w-full max-w-3xl mx-auto px-4">
-          <Title>Lista de Tarefas</Title>
-          <div className="flex max-[360px]:flex-col sm:flex-row gap-4 text-center w-full items-center mb-8">
-            <AddTask />
-            <SearchTasks />
-          </div>
-          <Tasks task={tasks} setTasks={setTasks} />
-        </section>
-      </main>
-    </>
+    <Routes>
+      <Route path="/" element={<Home tasks={tasks} setTasks={setTasks} />} />
+      <Route path="/tasks/:id" element={<TaskDetails tasks={tasks} />} />
+    </Routes>
   );
 }

@@ -1,28 +1,38 @@
-export default function SearchTasks() {
+import { useSelector } from "react-redux";
+import type { RootState } from "../store";
+
+type Props = {
+  searchInput: string;
+  setSearchInput: React.Dispatch<React.SetStateAction<string>>;
+  onSearch: () => void;
+};
+
+export default function SearchTasks({
+  searchInput,
+  setSearchInput,
+  onSearch,
+}: Props) {
+  const mode = useSelector((state: RootState) => state.theme.mode);
+
+  const inputStyle =
+    mode === "dark"
+      ? "bg-[#323232] text-white border-gray-600 placeholder:text-gray-400"
+      : "bg-white text-black border-gray-300 placeholder:text-gray-500";
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    onSearch();
+  }
+
   return (
-    <>
-      <div className="relative w-full">
-        <input
-          placeholder="Search..."
-          className="input bg-[#323232] shadow-lg focus:border-2 border-gray-300 px-5 py-3 rounded-xl w-full transition-all outline-none"
-          name="search"
-          type="search"
-        />
-        <svg
-          className="size-6 absolute top-3 right-3 text-gray-400"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
-            strokeLinejoin="round"
-            strokeLinecap="round"
-          />
-        </svg>
-      </div>
-    </>
+    <form onSubmit={handleSubmit} className="relative w-full">
+      <input
+        type="search"
+        value={searchInput}
+        onChange={(e) => setSearchInput(e.target.value)}
+        placeholder="Pesquisar tarefa..."
+        className={`border px-5 py-3 rounded-xl w-full outline-none ${inputStyle}`}
+      />
+    </form>
   );
 }
